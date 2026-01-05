@@ -1,0 +1,10 @@
+services:
+    sentry-api:
+      image: ${DOCKER_USERNAME}/sentry-api:latest
+      container_name: sentry_api_container
+      environment:
+        - ASPNETCORE_ENVIRONMENT=Development
+        - ASPNETCORE_URLS=http://+:80
+        - SENTRY_DSN=${SENTRY_DSN}
+      ports:
+        - "5074:80"
